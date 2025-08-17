@@ -1,0 +1,9 @@
+/* 完全重置基础样式 */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}

@@ -16,3 +16,7 @@
 <img width="1320" height="665" alt="image" src="https://github.com/user-attachments/assets/287ccd8e-fd3b-4d47-9a98-20ad9462f837" />
 
 后端配置: <br>
+<img width="995" height="234" alt="image" src="https://github.com/user-attachments/assets/463db207-e461-417e-b10b-5773c01780eb" />
+ <br>
+<img width="798" height="363" alt="image" src="https://github.com/user-attachments/assets/70a92156-76cf-43d6-a77e-f9b50ed5f494" />
+

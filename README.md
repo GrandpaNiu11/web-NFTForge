@@ -5,11 +5,14 @@
 后端:java+springBoot+websocket+web3j+mysql+fi
 可实时监听铸造日志
 
-
+前端配置: <br>
 <img width="1005" height="126" alt="image" src="https://github.com/user-attachments/assets/3cc75528-8f35-4915-aba5-72d226dbd56b" />
-前端配置:
-<img width="609" height="182" alt="image" src="https://github.com/user-attachments/assets/31b6c383-6c3c-42de-9b22-055b5836efd5" />
-配置合约地址
-<img width="1320" height="665" alt="image" src="https://github.com/user-attachments/assets/287ccd8e-fd3b-4d47-9a98-20ad9462f837" />
-配置apiJson
 
+配置合约地址 <br>
+<img width="609" height="182" alt="image" src="https://github.com/user-attachments/assets/31b6c383-6c3c-42de-9b22-055b5836efd5" />
+
+
+配置apiJson <br>
+<img width="1320" height="665" alt="image" src="https://github.com/user-attachments/assets/287ccd8e-fd3b-4d47-9a98-20ad9462f837" />
+
+后端配置: <br>

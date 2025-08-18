@@ -1,40 +1,92 @@
+/* 暗黑主题全局变量 */
+:root {
+    --dark-bg: #121212;
+    --dark-card: #1e1e1e;
+    --dark-text: #f0f0f0;
+    --dark-border: #444;
+    --primary: #7b2cbf; /* 紫色霓虹 */
+    --secondary: #00bbf9; /* 蓝色霓虹 */
+    --accent: #ff006e; /* 粉红霓虹 */
+    --input-bg: #2a2a2a;
+    --input-focus-bg: #2e2e2e;
+}
+
+/* 基础布局 */
 .all {
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 93.5vh;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: var(--dark-bg);
     padding: 2rem;
+    color: var(--dark-text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
+/* 标题样式 */
 .title {
     font-size: 2.5rem;
     text-align: center;
-    margin: 1.5rem 0;
-    color: #2c3e50;
-    font-weight: 600;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    margin: 1.5rem 0 2.5rem;
+    color: var(--primary);
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(123, 44, 191, 0.6);
+    letter-spacing: 1px;
+    position: relative;
 }
 
+.title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary), var(--accent));
+    margin: 0.5rem auto 0;
+    border-radius: 3px;
+}
+
+/* 卡片容器 */
 .CardContainer {
     display: flex;
     gap: 2rem;
     width: 100%;
     max-width: 1200px;
     justify-content: center;
+    align-items: flex-start;
 }
 
+/* 主卡片样式 */
 .Card {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 600px;
-    background: white;
+    background: linear-gradient(145deg, #1e1e1e, #232323);
     border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #333;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    position: relative;
+    overflow: hidden;
 }
 
+.Card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary), var(--accent));
+}
+
+.Card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 上传区域 */
 .upload {
     width: 100%;
     margin-bottom: 2rem;
@@ -43,68 +95,287 @@
 .avatar-uploader {
     width: 320px;
     height: 320px;
-    border: 2px dashed #d9d9d9;
+    border: 2px dashed var(--dark-border);
     border-radius: 8px;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: border-color 0.3s;
-    background-color: #fafafa;
+    transition: all 0.3s;
+    background-color: rgba(42, 42, 42, 0.5);
+    position: relative;
+    overflow: hidden;
 }
 
 .avatar-uploader:hover {
-    border-color: #1890ff;
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(123, 44, 191, 0.3);
 }
 
+.avatar-uploader::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            135deg,
+            rgba(123, 44, 191, 0.1),
+            rgba(0, 187, 249, 0.05)
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.avatar-uploader:hover::after {
+    opacity: 1;
+}
+
+/* 表单样式 */
 .ant-form {
     width: 100%;
     max-width: 500px;
 }
 
+.ant-form-item {
+    margin-bottom: 1.5rem;
+}
+
+.ant-form-item-label {
+    padding-bottom: 0.5rem;
+}
+
 .ant-form-item-label > label {
-    color: #2c3e50;
-    font-weight: 500;
-}
-
-.ant-input, .ant-input-password {
-    border-radius: 6px;
-    padding: 10px 12px;
-}
-
-.ant-btn-primary {
-    background-color: #1890ff;
-    border-color: #1890ff;
-    border-radius: 6px;
-    padding: 10px 24px;
-    height: auto;
-    font-weight: 500;
+    color: var(--secondary) !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-shadow: 0 0 6px rgba(0, 187, 249, 0.3);
     transition: all 0.3s;
 }
 
-.ant-btn-primary:hover {
-    background-color: #40a9ff;
-    border-color: #40a9ff;
-    transform: translateY(-1px);
+.ant-form-item-label > label:hover {
+    color: var(--primary) !important;
 }
 
+/* 输入框组 */
+.ant-input,
+.ant-input-password {
+    background-color: var(--input-bg);
+    border: 1px solid var(--dark-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+
+.ant-input-affix-wrapper {
+    background-color: var(--input-bg) !important;
+    border-color: var(--dark-border) !important;
+}
+
+.ant-input:hover,
+.ant-input-password:hover,
+.ant-input-affix-wrapper:hover {
+    border-color: var(--secondary) !important;
+    background-color: #333 !important;
+}
+
+.ant-input:focus,
+.ant-input-password:focus,
+.ant-input-focused,
+.ant-input-password-focused,
+.ant-input-affix-wrapper-focused {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(123, 44, 191, 0.25) !important;
+    background-color: var(--input-focus-bg) !important;
+    color: #fff !important;
+    caret-color: var(--secondary);
+}
+
+.ant-input::placeholder,
+.ant-input-password::placeholder {
+    color: #777 !important;
+    opacity: 1;
+}
+
+.ant-input[disabled],
+.ant-input-password[disabled] {
+    background-color: #252525 !important;
+    color: #999 !important;
+    border-color: #383838 !important;
+}
+
+/* 按钮样式 */
+.ant-btn {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    transition: all 0.3s !important;
+}
+
+.ant-btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
+    border: none !important;
+    padding: 12px 28px !important;
+    height: auto !important;
+    color: white !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 15px rgba(123, 44, 191, 0.3) !important;
+}
+
+.ant-btn-primary:hover {
+    background: linear-gradient(135deg, #8e44ad, #ff006e) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(123, 44, 191, 0.4) !important;
+}
+
+.ant-btn-primary:active {
+    transform: translateY(0) !important;
+}
+
+/* 日志卡片 */
 .ant-card {
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(145deg, #1e1e1e, #232323);
+    border: 1px solid #333;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+    color: var(--dark-text);
+}
+
+.ant-card-head {
+    border-bottom: 1px solid #333 !important;
+    padding: 0 1.5rem !important;
 }
 
 .ant-card-head-title {
-    font-weight: 600;
-    color: #2c3e50;
-}
-.form{
-    display: flex;
-    align-content: flex-start;
-    flex-direction: column;
-    align-items: flex-start;
-}
-.ant-form-item-row{
-    display: flex
-;
-    align-items: center;
+    font-weight: 700 !important;
+    color: var(--secondary) !important;
+    padding: 1rem 0 !important;
+    font-size: 1.1rem;
 }
 
+.ant-card-body {
+    padding: 1.5rem !important;
+}
+
+/* 日志消息样式 */
+.log-message {
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.log-message pre {
+    margin: 0 0 12px 0 !important;
+    padding: 12px !important;
+    background: rgba(0, 0, 0, 0.25) !important;
+    border-left: 3px solid var(--secondary) !important;
+    border-radius: 4px !important;
+    color: var(--dark-text) !important;
+    font-family: 'Consolas', monospace !important;
+    line-height: 1.5 !important;
+}
+
+/* 连接按钮 */
+.connect-btn {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    z-index: 10;
+}
+
+/* 文本选中样式 */
+::selection {
+    background: var(--primary);
+    color: white;
+    text-shadow: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .CardContainer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .Card {
+        width: 100%;
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 576px) {
+    .all {
+        padding: 1.5rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .avatar-uploader {
+        width: 280px;
+        height: 280px;
+    }
+
+    .ant-form-item-label > label {
+        font-size: 0.9rem;
+    }
+
+    .ant-input,
+    .ant-input-password {
+        padding: 10px 12px;
+    }
+}
+
+/* 霓虹渐变滚动条容器 */
+.log-container {
+    max-height: 550px;
+    overflow-y: auto;
+    padding-right: 4px;
+
+    /* Firefox支持 */
+    scrollbar-width: thin;
+    scrollbar-color: #7b2cbf #2a2a2a;
+}
+
+/* Webkit浏览器滚动条样式 */
+.log-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.log-container::-webkit-scrollbar-track {
+    background: #2a2a2a;
+    border-radius: 10px;
+    margin: 4px 0;
+}
+
+.log-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #7b2cbf, #00bbf9);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-size: 200% 200%;
+    animation: scrollbarGradient 3s ease infinite;
+}
+
+.log-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #8e44ad, #00d2ff);
+}
+
+/* 滚动条渐变动画 */
+@keyframes scrollbarGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 日志条目样式 - 保持与之前一致 */
+.log-entry {
+    margin: 0 0 12px 0;
+    padding: 12px;
+    background: rgba(30, 30, 30, 0.8);
+    border-left: 3px solid var(--secondary);
+    border-radius: 4px;
+    color: #f0f0f0;
+    font-family: 'Consolas', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}

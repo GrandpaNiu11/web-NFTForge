@@ -251,18 +251,15 @@ function App() {
 
                 <Card title="实时铸造日志" variant="borderless" style={{ width: 500, marginLeft: 20 }}>
                     {isConnected ? (
-                        <div style={{
-                            maxHeight: 500,
-                            overflowY: 'auto',
-                            paddingRight: 8
-                        }}>
+                        <div className={"log-container"}
+                        >
                             {msg.map((log, index) => (
                                 <pre
                                     key={index}
                                     style={{
                                         margin: '0 0 12px 0',
                                         padding: 8,
-                                        background: index % 2 === 0 ? '#fafafa' : 'white',
+
                                         borderRadius: 4,
                                         whiteSpace: 'pre-wrap'
                                     }}
